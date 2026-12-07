@@ -54,7 +54,9 @@ def only(ids):
 NOT_REMOTE = [unless(REMOTE)]
 NOT_REMOTE_OR_TERM = [unless(REMOTE + TERMINALS)]
 IN_TERM = [only(TERMINALS)]
+FIREFOX = [b for b in BROWSERS if "mozilla" in b]
 IN_BROWSER = [only(BROWSERS)]
+IN_FIREFOX = [only(FIREFOX)]
 IN_FINDER = [only(FINDER)]
 
 
@@ -155,11 +157,16 @@ rules.append(rule("Browsers: Ctrl+L, Ctrl+E => address bar, Ctrl+R => reload, Ct
     manip(frm("l", ["control"], ["any"]), key("l", ["left_command"]), IN_BROWSER),
     manip(frm("e", ["control"]), key("l", ["left_command"]), IN_BROWSER),
     manip(frm("r", ["control"], ["any"]), key("r", ["left_command"]), IN_BROWSER),
+    # Firefox on a Mac: Cmd+Shift+H history sidebar, Cmd+J downloads. Chrome and Safari: Cmd+Y, Cmd+Option+L.
+    manip(frm("h", ["control"]), key("h", ["left_command", "left_shift"]), IN_FIREFOX),
+    manip(frm("j", ["control"]), key("j", ["left_command"]), IN_FIREFOX),
     manip(frm("h", ["control"]), key("y", ["left_command"]), IN_BROWSER),
     manip(frm("j", ["control"]), key("l", ["left_command", "left_option"]), IN_BROWSER),
     manip(frm("f5", ["control"], ["fn"]), key("r", ["left_command", "left_shift"]), IN_BROWSER),
     manip(frm("page_down", ["control"], ["shift"]), key("tab", ["left_control"]), IN_BROWSER),
     manip(frm("page_up", ["control"], ["shift"]), key("tab", ["left_control", "left_shift"]), IN_BROWSER),
+    manip(frm("down_arrow", ["fn", "control"]), key("tab", ["left_control"]), IN_BROWSER),
+    manip(frm("up_arrow", ["fn", "control"]), key("tab", ["left_control", "left_shift"]), IN_BROWSER),
 ]))
 
 # Ctrl+letter => Cmd+letter everywhere except terminals and remote desktops.
